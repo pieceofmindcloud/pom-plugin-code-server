@@ -522,7 +522,7 @@ async function freePort() {
 
 function serverEnvironment() {
   const output = {};
-  const safe = ["LANG", "LC_ALL", "LC_CTYPE", "TZ", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP"];
+  const safe = ["LANG", "LC_ALL", "LC_CTYPE", "TZ", "TMPDIR", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP"];
   for (const name of safe) if (env[name] !== undefined) output[name] = env[name];
   const delimiter = windows ? ";" : ":";
   const systemPath = env.PATH || (windows ? "C:\\Windows\\System32" : "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin");

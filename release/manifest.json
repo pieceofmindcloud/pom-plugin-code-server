@@ -2,5 +2,12 @@
   "schema": 1,
   "plugin_code": "code_server",
   "plugin_abi": 1,
-  "feature_set": ["code_server.editor"]
+  "feature_set": [
+    "code_server.editor"
+  ],
+  "sandbox": {
+    "network": "internet",
+    "listen": "loopback",
+    "gpu": false
+  }
 }

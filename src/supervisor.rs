@@ -303,6 +303,9 @@ impl Supervisor {
                 "PATH",
                 std::env::var_os("PATH").unwrap_or_else(|| system_path().into()),
             )
+            // TMPDIR survives the clear: under the POM sandbox `/tmp` is out
+            // of reach and the host points TMPDIR at the plugin's own folder.
+            .envs(std::env::var_os("TMPDIR").map(|dir| ("TMPDIR", dir)))
             .env("HOME", data.join("home"))
             .env("USERPROFILE", data.join("home"))
             .env("POM_CODE_SERVER_ROOT", &code_root)
