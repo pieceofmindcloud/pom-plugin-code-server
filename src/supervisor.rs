@@ -626,9 +626,7 @@ pub fn unpack_archive_file(
     let file =
         fs::File::open(archive).map_err(|error| format!("{}: {error}", archive.display()))?;
     let mut unpacker = tar::Archive::new(flate2::read::GzDecoder::new(BufReader::new(file)));
-    unpacker.set_preserve_permissions(true);
-    unpacker
-        .unpack(&partial)
+    crate::unpack::unpack(&mut unpacker, &partial)
         .map_err(|error| format!("unpack official code-server release: {error}"))?;
     if !partial.join(server_root).join("lib").is_dir() {
         let _ = fs::remove_dir_all(&partial);

@@ -6,6 +6,7 @@ use std::panic;
 use std::sync::Arc;
 
 mod supervisor;
+mod unpack;
 use supervisor::{Configuration, Release, Supervisor};
 
 const ABI_VERSION: u32 = 1;
