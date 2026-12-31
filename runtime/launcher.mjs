@@ -4,7 +4,7 @@
 
 import { spawn } from "node:child_process";
 import { randomBytes, timingSafeEqual } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import net from "node:net";
 import { createHash } from "node:crypto";
@@ -889,7 +889,18 @@ async function main() {
   void restartCodeServer();
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * Whether Node was started with this file. On Windows the POM sandbox hands the
+ * plugin its folder through a directory junction: Node resolves the module's
+ * own URL and not `argv[1]`, so comparing the two as they come ended the
+ * process in silence. `import.meta.main` needs Node 24.2.
+ */
+function startedDirectly() {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  return Boolean(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+}
+
+if (startedDirectly()) {
   process.stdin.on("end", () => void shutdown(0));
   process.stdin.on("error", () => void shutdown(0));
   process.stdin.resume();
